@@ -3,4 +3,3 @@ audio/
 __pycache__/
 .DS_Store
 *.sqlite*
-ielts/
