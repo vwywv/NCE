@@ -1,23 +1,23 @@
 # Mission: English for IELTS 6.5
 
 ## Why
-Half a year to score IELTS 6.5 (Listening 6.0+ / Reading 6.5+ / Writing 6.0+ / Speaking 6.0+). Build foundational listening, reading, and writing skills through the New Concept English series, then transition to IELTS-specific training.
+Score IELTS 6.5 (Listening 6.0+ / Reading 6.5+ / Writing 6.0+ / Speaking 6.0+) within the remaining 5 months. NCE2 foundation completed (11 lessons, 30 grammar patterns). Now entering IELTS-specific training.
 
 ## Success looks like
 - Pass an IELTS mock test at 6.5 across all four bands
-- Read English technical documentation and articles without stopping to translate
-- Write a coherent 250-word essay under timed conditions
-- Hold a 5-minute impromptu conversation on a familiar topic
+- Read academic passages (700-900 words) and answer 40 questions in 60 minutes
+- Write a coherent 250-word Task 2 essay and a 150-word Task 1 report under timed conditions
+- Complete all 4 listening sections (40 questions) with 30+ correct
 
 ## Current phase
-Foundational build-up. New Concept English Book 2 → Book 3 → Book 4, followed by IELTS sprint.
+IELTS sprint. NCE2 archived at [../nce2/](../nce2/).
 
 ## Constraints
-- Half-year timeline from June 2026
+- ~5 months remaining (July-November 2026 target)
 - Self-paced, agent-assisted learning sessions
-- No formal classroom instruction
+- Two skills per session
 
 ## Out of scope
-- Business English (e.g. email etiquette, presentation skills)
-- Test-prep strategies before the NCE foundation is complete
+- General English (vocabulary drilling for its own sake)
+- Business English
 - Academic writing above IELTS band 7 level

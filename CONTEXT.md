@@ -1,17 +1,12 @@
 # Learning Context
 
-## Progress
+## Phase
+🔄 **IELTS preparation** (started 2026-06-12). NCE2 (11/96) archived.
 
-- **Current book**: New Concept English 2 (NCE2)
-- **Lessons completed**: 11 / 96
-- **Next lesson**: Lesson 12 — Goodbye and Good Luck
-
-## Active Grammar Gaps
-
-[GRAMMAR.md](GRAMMAR.md): 30 patterns tracked
+## Grammar
+[GRAMMAR.md](GRAMMAR.md): 30 patterns tracked from NCE2 — carried forward.
 
 ## Session Notes
 
-### 2026-06-12 — L10 & L11 completed
-**L10 (Not for Jazz):** B档。被动语态4种时态：is called, was made, are allowed, is being repaired。弱点：时态判断（is/was），不规则过去分词（speak→spoken, grow→grown, bear→born），进行时被动首次接触。
-**L11 (One Good Turn Deserves Another):** B档。borrow/lend 概念已掌握。一般现在时 vs 现在进行时对比过关。遗留问题：第三人称单数-s会漏、叙述故事会用现在时替代过去时、while从句的进行时缺was。
+### 2026-06-12 — Phase switch: NCE2 → IELTS
+Archived NCE2 progress at 11/96. Switched to IELTS-specific training. Cambridge 10-18 as primary materials. Two-skill sessions (e.g., Reading + Speaking).
