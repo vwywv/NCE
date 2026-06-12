@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCE2 Progress Dashboard</title>
+<style>
+  :root { --bg:#f8f9fa; --card:#fff; --text:#1a1a2e; --muted:#6b7280; --border:#e5e7eb; --green:#16a34a; --green-bg:#dcfce7; --orange:#ea580c; --orange-bg:#fff7ed; --blue:#2563eb; --radius:6px; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding:24px;max-width:1200px;margin:0 auto}
+  h1{font-size:1.25rem;font-weight:700;margin-bottom:2px}
+  .subtitle{color:var(--muted);font-size:.85rem;margin-bottom:20px}
+  .stats{display:flex;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+  .stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 20px;min-width:110px}
+  .stat-card .value{font-size:1.5rem;font-weight:700}
+  .stat-card .label{font-size:.75rem;color:var(--muted)}
+  .stat-card.green .value{color:var(--green)}
+  .stat-card.orange .value{color:var(--orange)}
+  .progress-wrap{margin-bottom:20px}
+  .progress-bar{height:8px;background:var(--border);border-radius:4px;overflow:hidden}
+  .progress-fill{height:100%;background:var(--green);border-radius:4px;transition:width .4s}
+  .grid-section{margin-bottom:14px}
+  .grid-label{font-size:.7rem;font-weight:600;color:var(--muted);margin-bottom:3px}
+  .grid-row{display:flex;gap:3px;flex-wrap:wrap}
+  .lesson-dot{width:30px;height:26px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--muted);transition:all .15s;position:relative}
+  .lesson-dot:hover{border-color:var(--blue);transform:scale(1.15);z-index:2}
+  .lesson-dot.completed{background:var(--green);color:#fff;border-color:var(--green)}
+  .lesson-dot.active{box-shadow:0 0 0 2px var(--blue)}
+  .detail-panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:20px;display:none}
+  .detail-panel.visible{display:block}
+  .detail-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+  .detail-title{font-size:1rem;font-weight:700}
+  .detail-status{font-size:.75rem;padding:2px 8px;border-radius:10px;font-weight:600}
+  .detail-status.completed{background:var(--green-bg);color:var(--green)}
+  .detail-status.pending{background:var(--bg);color:var(--muted)}
+  .detail-section{margin-top:10px}
+  .detail-section h3{font-size:.7rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+  .tag-list{display:flex;flex-wrap:wrap;gap:5px}
+  .tag{font-size:.65rem;padding:2px 7px;border-radius:10px;background:var(--orange-bg);color:var(--orange);font-weight:500}
+  .card-row{font-size:.8rem;color:var(--muted)}
+  .card-row b{color:var(--text)}
+  .grammar-overview{margin-top:24px}
+  .grammar-overview h2{font-size:.85rem;font-weight:700;margin-bottom:10px}
+  .grammar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}
+  .grammar-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;font-size:.75rem}
+  .grammar-item .name{font-weight:600}
+  .grammar-item .meta{font-size:.65rem;color:var(--muted);margin-top:1px}
+  .controls{display:flex;gap:6px;margin-bottom:14px}
+  .btn{font-size:.7rem;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;color:var(--text)}
+  .btn:hover{border-color:var(--blue)}
+  .btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+  @media(max-width:768px){body{padding:12px}.lesson-dot{width:26px;height:22px;font-size:.55rem}}
+</style>
+</head>
+<body>
+<h1>📖 NCE2 学习进度</h1>
+<p class="subtitle" id="lastUpdate"></p>
+<div class="stats">
+  <div class="stat-card green"><div class="value" id="completedCount">0</div><div class="label">已完成</div></div>
+  <div class="stat-card"><div class="value" id="totalCards">0</div><div class="label">Anki 卡片</div></div>
+  <div class="stat-card orange"><div class="value" id="gapCount">0</div><div class="label">语法薄弱点</div></div>
+</div>
+<div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div></div>
+<div class="controls">
+  <button class="btn active" onclick="filter('all',this)">全部</button>
+  <button class="btn" onclick="filter('completed',this)">✅ 已完成</button>
+  <button class="btn" onclick="filter('pending',this)">⬜ 待学习</button>
+</div>
+<div id="gridContainer"></div>
+<div class="detail-panel" id="detailPanel">
+  <div class="detail-header">
+    <span class="detail-title" id="detailTitle"></span>
+    <span class="detail-status" id="detailStatus"></span>
+  </div>
+  <div id="detailSummary" style="font-size:.8rem;color:var(--muted);margin-bottom:8px"></div>
+  <div id="detailLinks" style="display:flex;gap:12px;font-size:.7rem;margin-bottom:8px"></div>
+  <div class="detail-section"><h3>Anki 卡片</h3>
+    <div class="card-row">词汇 <b id="cardVocab">0</b> &nbsp; 语法 <b id="cardGrammar">0</b> &nbsp; 表达 <b id="cardExpr">0</b></div>
+  </div>
+  <div class="detail-section"><h3>语法薄弱点</h3><div class="tag-list" id="gapTags"></div></div>
+</div>
+<div class="grammar-overview"><h2>⚠️ 全部语法薄弱点</h2><div class="grammar-grid" id="grammarGrid"></div></div>
+
+<script src="progress-data.js"></script>
+<script>
+(function(){
+const D=window.PROGRESS_DATA;
+const m=D.meta, ls=D.lessons;
+document.getElementById('lastUpdate').textContent='最后更新: '+m.lastUpdated+' · '+m.completed+'/'+m.total;
+document.getElementById('completedCount').textContent=m.completed;
+document.getElementById('progressFill').style.width=(m.completed/m.total*100)+'%';
+let tc=0, gaps=new Set();
+ls.forEach(l=>{tc+=l.cards.vocab+l.cards.grammar+l.cards.expression;l.grammarGaps.forEach(g=>gaps.add(g));});
+document.getElementById('totalCards').textContent=tc;
+document.getElementById('gapCount').textContent=gaps.size;
+// Grid
+const c=document.getElementById('gridContainer');
+for(let s=0;s<96;s+=10){
+  const e=Math.min(s+10,96), sec=document.createElement('div'); sec.className='grid-section';
+  sec.innerHTML='<div class="grid-label">L'+(s+1).toString().padStart(2,'0')+'-L'+e.toString().padStart(2,'0')+'</div>';
+  const row=document.createElement('div'); row.className='grid-row';
+  for(let i=s;i<e;i++){
+    const l=ls[i], dot=document.createElement('div');
+    dot.className='lesson-dot'+(l.status==='completed'?' completed':'');
+    dot.textContent=(i+1).toString().padStart(2,'0');
+    dot.title='L'+(i+1).toString().padStart(2,'0')+': '+(l.title||'(待添加)');
+    dot.dataset.idx=i;
+    if(l.grammarGaps.length>0){
+      const sp=document.createElement('span');
+      sp.style.cssText='position:absolute;bottom:1px;right:2px;font-size:0.4rem;opacity:0.7';
+      sp.textContent='⚡'; dot.appendChild(sp);
+    }
+    dot.onclick=function(){showDetail(i);};
+    row.appendChild(dot);
+  }
+  sec.appendChild(row); c.appendChild(sec);
+}
+// Grammar overview
+const gg=document.getElementById('grammarGrid');
+const gm={};
+ls.forEach(l=>{l.grammarGaps.forEach(g=>{if(!gm[g])gm[g]=[];gm[g].push(l.id);});});
+Object.entries(gm).sort((a,b)=>b[1].length-a[1].length).forEach(function(e){
+  const n=e[0], ids=e[1], it=document.createElement('div'); it.className='grammar-item';
+  it.innerHTML='<div class="name">'+n+'</div><div class="meta">首次: L'+Math.min.apply(null,ids).toString().padStart(2,'0')+' · '+ids.length+' 课</div>';
+  gg.appendChild(it);
+});
+
+window.showDetail=function(i){
+  const l=ls[i], p=document.getElementById('detailPanel'); p.classList.add('visible');
+  document.getElementById('detailTitle').textContent='L'+l.id.toString().padStart(2,'0')+': '+(l.title||'(待添加)');
+  const st=document.getElementById('detailStatus');
+  st.textContent=l.status==='completed'?'✅ 已完成':'⬜ 待学习';
+  st.className='detail-status '+l.status;
+  document.getElementById('detailSummary').textContent=l.summary||(l.status==='completed'?'已完成':'未开始');
+  var dl=document.getElementById('detailLinks'), links=[];
+  if(l.textLink)links.push('<a href="'+l.textLink+'" style="color:var(--blue);text-decoration:none">📄 课文原文</a>');
+  if(l.outputLink)links.push('<a href="'+l.outputLink+'" style="color:var(--blue);text-decoration:none">✏️ 我的输出</a>');
+  dl.innerHTML=links.join(' &nbsp;|&nbsp; ')||'';
+  document.getElementById('cardVocab').textContent=l.cards.vocab;
+  document.getElementById('cardGrammar').textContent=l.cards.grammar;
+  document.getElementById('cardExpr').textContent=l.cards.expression;
+  const gt=document.getElementById('gapTags'); gt.innerHTML='';
+  if(l.grammarGaps.length>0){
+    l.grammarGaps.forEach(function(g){
+      const t=document.createElement('span'); t.className='tag'; t.textContent=g; gt.appendChild(t);
+    });
+  } else {
+    gt.innerHTML='<span style="font-size:.7rem;color:var(--muted)">无</span>';
+  }
+  document.querySelectorAll('.lesson-dot').forEach(function(d){d.classList.remove('active');});
+  document.querySelector('.lesson-dot[data-idx="'+i+'"]').classList.add('active');
+  p.scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+})();
+
+function filter(f,btn){
+  document.querySelectorAll('.btn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  const D=window.PROGRESS_DATA;
+  document.querySelectorAll('.lesson-dot').forEach(function(d){
+    const l=D.lessons[parseInt(d.dataset.idx)];
+    if(f==='all') d.style.display='';
+    else if(f==='completed') d.style.display=l.status==='completed'?'':'none';
+    else d.style.display=l.status!=='completed'?'':'none';
+  });
+}
+</script>
+</body>
+</html>

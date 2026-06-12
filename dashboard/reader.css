@@ -1,0 +1,17 @@
+:root { --bg:#faf9f7; --text:#2c2c2c; --accent:#2563eb; --muted:#6b7280; --border:#e8e4df; --card:#ffffff; }
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Georgia","Times New Roman",serif;background:var(--bg);color:var(--text);line-height:1.8;max-width:700px;margin:0 auto;padding:40px 24px}
+h1{font-size:1.5rem;font-weight:700;margin-bottom:4px;letter-spacing:-0.3px}
+h2{font-size:1.1rem;font-weight:700;margin:32px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--border);color:var(--accent)}
+h3{font-size:0.9rem;font-weight:700;margin:20px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px}
+p{margin:8px 0}
+blockquote{background:var(--card);border-left:3px solid var(--accent);margin:12px 0;padding:10px 16px;font-style:italic;color:#4a4a4a;border-radius:0 4px 4px 0}
+strong{color:#1a1a1a}
+em{color:var(--muted);font-size:0.9em}
+.meta{font-size:0.8rem;color:var(--muted);margin-bottom:24px}
+.back{font-size:0.75rem;margin-top:40px;padding-top:16px;border-top:1px solid var(--border)}
+.back a{color:var(--accent);text-decoration:none}
+.back a:hover{text-decoration:underline}
+hr{border:none;border-top:1px solid var(--border);margin:24px 0}
+.vocab{display:inline-block;background:#eef2ff;color:var(--accent);font-size:0.75rem;padding:1px 6px;border-radius:3px;margin-right:4px}
+@media(max-width:600px){body{padding:24px 16px}}
